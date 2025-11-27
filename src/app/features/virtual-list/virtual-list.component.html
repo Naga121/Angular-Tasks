@@ -1,0 +1,10 @@
+<div class="virtual-list-container border border-1 rounded p-3">
+  <h5 class="text-center text-primary-emphasis">Virtual Scroll List ({{ items.length }} Rows)</h5>
+
+  <cdk-virtual-scroll-viewport itemSize="50" class="list-viewport">
+    <div *cdkVirtualFor="let item of items" class="list-item" [attr.aria-rowindex]="item.id">
+        <div class="item-id">ID: {{ item.id }}</div>
+        <div class="item-content">{{ item.content }}</div>
+    </div>
+  </cdk-virtual-scroll-viewport>
+</div>

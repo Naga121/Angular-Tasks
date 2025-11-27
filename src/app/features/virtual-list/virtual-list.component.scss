@@ -1,0 +1,36 @@
+.virtual-list-container {
+    .list-viewport {
+        height: 200px;
+        width: auto;
+        background-color: #f9f9f9;
+        border: 1px solid #ccc;
+
+        .list-item {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            border-bottom: 1px solid #eee;
+            background-color: white;
+            box-sizing: border-box;
+
+            &::nth-child(even) {
+                background-color: #fafafa;
+            }
+
+            .item-id {
+                font-weight: bold;
+                margin-right: 20px;
+                width: 80px;
+                flex-shrink: 0;
+            }
+
+            .item-content {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
+
+}

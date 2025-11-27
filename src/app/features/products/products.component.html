@@ -1,0 +1,10 @@
+<div class="container">
+    <div *ngIf="isLoading$ | async">Loading...</div>
+    <div *ngIf="error$ | async as error">{{ error }}</div>
+    <ul>
+        <li *ngFor="let product of (products$ | async)">
+            {{ product.name }} - ${{ product.price }}
+            <button (click)="onDelete(product.id)">Delete</button>
+        </li>
+    </ul>
+</div>

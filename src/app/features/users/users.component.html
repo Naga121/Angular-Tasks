@@ -1,0 +1,33 @@
+<div class="container border border-1 rounded">
+  <h6 class="font-bold mb-4">API Call Demonstration (Typed Response)</h6>
+
+  <p class="text-muted mb-4">
+    All service calls use the <code>ApiResponse&lt;T&gt;</code> structure. The retryInterceptor
+    is active for GET and DELETE requests, providing exponential backoff on failure.
+  </p>
+
+  <div class="d-flex gap-3 mb-4">
+    <!-- Renamed to loadUsers for consistency with the user's error message -->
+    <button class="btn-primary" (click)="loadPosts()">Fetch Posts/Users (GET)</button>
+    <button class="btn-primary" (click)="onSubmitPost()">Create Post (POST)</button>
+  </div>
+
+  <!-- Display Messages -->
+  <div *ngIf="message()" [ngClass]="{'alert-success': isSuccess(), 'alert-danger': !isSuccess()}" class="mb-4">
+    <strong>{{ isSuccess() ? 'Success' : 'Error' }}:</strong> {{ message() }}
+  </div>
+
+  <!-- Display Posts -->
+  <div *ngIf="posts().length > 0" class="mt-4">
+    <h2 class="text-xl font-semibold mb-3">Posts Loaded ({{ posts().length }})</h2>
+    <app-card *ngFor="let post of posts()" [title]="post.title">
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <span class="fw-bold">{{ post.title | slice:0:30 }}...</span>
+          <span class="badge bg-primary rounded-pill">ID: {{ post.id }}</span>
+        </li>
+      </ul>
+    </app-card>
+  </div>
+
+</div>
